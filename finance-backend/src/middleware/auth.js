@@ -3,7 +3,6 @@ const User = require('../models/user');
 
 function auth(req, res, next) {
   try {
-    // Expect: Authorization: Bearer <token>
     const header = req.headers.authorization;
 
     if (!header || !header.startsWith('Bearer ')) {
@@ -17,7 +16,6 @@ function auth(req, res, next) {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // Fetch fresh user data — catches deactivated accounts mid-session
     const user = User.findById(decoded.id);
 
     if (!user) {
@@ -34,7 +32,6 @@ function auth(req, res, next) {
       });
     }
 
-    // Attach user to request so downstream handlers can use it
     req.user = user;
     next();
   } catch (err) {

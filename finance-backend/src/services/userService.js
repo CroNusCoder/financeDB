@@ -26,12 +26,10 @@ function update(id, fields, requestingUser) {
   const target = User.findById(id);
   if (!target) throw new NotFoundError('User');
 
-  // Non-admins can only update themselves
   if (requestingUser.role !== 'admin' && requestingUser.id !== id) {
     throw new ForbiddenError();
   }
 
-  // Only admins can change roles or status
   if (requestingUser.role !== 'admin') {
     delete fields.role;
     delete fields.status;
@@ -45,7 +43,6 @@ function update(id, fields, requestingUser) {
 }
 
 function remove(id, requestingUser) {
-  // Admin cannot delete themselves
   if (requestingUser.id === id) {
     throw new ForbiddenError('You cannot delete your own account');
   }

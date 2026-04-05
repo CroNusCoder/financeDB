@@ -39,7 +39,6 @@ async function login({ email, password }) {
     throw new UnauthorizedError('Invalid email or password');
   }
 
-  // Strip password before returning
   const { password: _, ...safeUser } = user;
   const token = generateToken(safeUser);
 

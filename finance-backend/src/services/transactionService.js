@@ -11,7 +11,6 @@ function getAll(query, requestingUser) {
     limit:     parseInt(query.limit) || 20,
   };
 
-  // Viewers and analysts only see their own transactions
   if (requestingUser.role !== 'admin') {
     filters.user_id = requestingUser.id;
   }
@@ -23,7 +22,6 @@ function getOne(id, requestingUser) {
   const tx = Transaction.findById(id);
   if (!tx) throw new NotFoundError('Transaction');
 
-  // Non-admins cannot view other users transactions
   if (requestingUser.role !== 'admin' && tx.user_id !== requestingUser.id) {
     throw new ForbiddenError();
   }
@@ -32,7 +30,6 @@ function getOne(id, requestingUser) {
 }
 
 function create(data, requestingUser) {
-  // Always assign to the requesting user unless admin specifies otherwise
   const user_id = data.user_id && requestingUser.role === 'admin'
     ? data.user_id
     : requestingUser.id;

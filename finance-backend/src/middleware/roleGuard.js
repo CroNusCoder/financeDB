@@ -1,15 +1,8 @@
-// Role hierarchy — higher index = more permissions
 const ROLE_LEVELS = {
   viewer:  1,
   analyst: 2,
   admin:   3,
 };
-
-/**
- * allowRoles('admin')           → only admins
- * allowRoles('analyst','admin') → analysts and admins
- * minRole('analyst')            → analyst OR anyone with higher role level
- */
 
 function allowRoles(...roles) {
   return (req, res, next) => {

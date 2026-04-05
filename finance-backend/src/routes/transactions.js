@@ -10,7 +10,6 @@ const {
 
 router.use(auth);
 
-// Viewers can read, analysts and admins can write
 router.get('/',      controller.getAll);
 router.get('/:id',   controller.getOne);
 

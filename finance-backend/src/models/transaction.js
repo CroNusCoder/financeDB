@@ -1,7 +1,6 @@
 const db = require('../config/db');
 
 const Transaction = {
-  // ── CREATE ────────────────────────────────────────
   create({ user_id, amount, type, category, date, notes = null }) {
     const stmt = db.prepare(`
       INSERT INTO transactions (user_id, amount, type, category, date, notes)
@@ -11,7 +10,6 @@ const Transaction = {
     return this.findById(result.lastInsertRowid);
   },
 
-  // ── READ ──────────────────────────────────────────
   findById(id) {
     return db
       .prepare(`SELECT * FROM transactions WHERE id = ? AND is_deleted = 0`)
@@ -19,7 +17,6 @@ const Transaction = {
   },
 
   findAll({ user_id, type, category, date_from, date_to, page = 1, limit = 20 } = {}) {
-    // Build WHERE clauses dynamically based on filters provided
     const conditions = ['is_deleted = 0'];
     const params = {};
 
@@ -61,7 +58,6 @@ const Transaction = {
     return { rows, total, page, limit };
   },
 
-  // ── UPDATE ────────────────────────────────────────
   update(id, fields) {
     const allowed = ['amount', 'type', 'category', 'date', 'notes'];
     const keys = Object.keys(fields).filter((k) => allowed.includes(k));
@@ -81,7 +77,6 @@ const Transaction = {
     return this.findById(id);
   },
 
-  // ── DELETE (soft) ─────────────────────────────────
   softDelete(id) {
     const result = db.prepare(`
       UPDATE transactions
@@ -91,7 +86,6 @@ const Transaction = {
     return result.changes > 0;
   },
 
-  // ── DASHBOARD QUERIES ─────────────────────────────
   getSummary({ user_id } = {}) {
     const condition = user_id ? 'AND user_id = @user_id' : '';
     const params = user_id ? { user_id } : {};

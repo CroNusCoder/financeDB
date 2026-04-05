@@ -1,7 +1,6 @@
 const db = require('../config/db');
 
 const User = {
-  // ── CREATE ────────────────────────────────────────
   create({ name, email, password, role = 'viewer' }) {
     const stmt = db.prepare(`
       INSERT INTO users (name, email, password, role, status)
@@ -10,8 +9,6 @@ const User = {
     const result = stmt.run({ name, email, password, role });
     return this.findById(result.lastInsertRowid);
   },
-
-  // ── READ ──────────────────────────────────────────
   findById(id) {
     return db
       .prepare(`SELECT id, name, email, role, status, created_at, updated_at
@@ -20,7 +17,6 @@ const User = {
   },
 
   findByEmail(email) {
-    // includes password — used only for auth
     return db
       .prepare(`SELECT * FROM users WHERE email = ?`)
       .get(email);
@@ -42,9 +38,7 @@ const User = {
     return { rows, total, page, limit };
   },
 
-  // ── UPDATE ────────────────────────────────────────
   update(id, fields) {
-    // Build query dynamically — only update fields that are passed in
     const allowed = ['name', 'email', 'role', 'status'];
     const keys = Object.keys(fields).filter((k) => allowed.includes(k));
 
@@ -71,7 +65,6 @@ const User = {
     `).run(hashedPassword, id);
   },
 
-  // ── DELETE ────────────────────────────────────────
   delete(id) {
     const result = db
       .prepare(`DELETE FROM users WHERE id = ?`)
@@ -79,7 +72,6 @@ const User = {
     return result.changes > 0;
   },
 
-  // ── HELPERS ───────────────────────────────────────
   emailExists(email, excludeId = null) {
     const query = excludeId
       ? `SELECT id FROM users WHERE email = ? AND id != ?`

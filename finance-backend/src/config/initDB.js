@@ -48,7 +48,6 @@ function initDb() {
       ON transactions(date);
   `);
 
-  // Seed one default admin so you can log in immediately
   const adminExists = db
     .prepare(`SELECT id FROM users WHERE email = ?`)
     .get('admin@finance.com');

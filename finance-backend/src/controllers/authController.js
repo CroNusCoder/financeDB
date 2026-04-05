@@ -19,7 +19,6 @@ async function login(req, res, next) {
 }
 
 async function me(req, res) {
-  // req.user is already attached by auth middleware
   res.json({ success: true, data: { user: req.user } });
 }
 

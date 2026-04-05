@@ -4,17 +4,14 @@ const initDb  = require('./config/initDb');
 
 initDb();
 
-// Body parsing middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Request logger
 app.use((req, res, next) => {
   console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
   next();
 });
 
-// Health check
 app.get('/', (req, res) => {
   res.json({
     status: 'ok',
@@ -23,13 +20,11 @@ app.get('/', (req, res) => {
   });
 });
 
-// Routes
 app.use('/api/auth',         require('./routes/auth'));
 app.use('/api/users',        require('./routes/users'));
 app.use('/api/transactions', require('./routes/transactions'));
 app.use('/api/dashboard',    require('./routes/dashboard'));
 
-// 404 handler
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -37,7 +32,6 @@ app.use((req, res) => {
   });
 });
 
-// Global error handler
 app.use((err, req, res, next) => {
   console.error(`[ERROR] ${err.message}`);
   if (err.isOperational) {
